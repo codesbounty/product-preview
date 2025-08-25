@@ -1,0 +1,154 @@
+/*- Black: hsl(212, 21%, 14%)
+- Grey: hsl(228, 12%, 48%)
+- Cream: hsl(30, 38%, 92%)
+- White: hsl(0, 0%, 100%
+- Green 500: hsl(158, 36%, 37%)
+- Green 700: hsl(158, 42%, 18%)*/
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+html{
+    font-size:16px;
+    scroll-behavior:smooth;
+}
+:root{
+    --font-Fraunces:"Fraunces", serif;
+    --font-Montserrat:"Monserrat", sans-serif;
+}
+body{
+    font-family: var(--font-Montserrat);
+    font-weight:lighter;
+    font-style: normal;
+    background-color:hsl(30, 38%, 92%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.6;
+}
+.product-card{
+    max-width:343px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow:hidden;/*hides any content that goes outside the boundary of the .product-card box */  
+}
+.product-image img{
+    width:100%;
+    aspect-ratio:1/1;/*Ensures the image is always a square no matter the screen size. Prevents layout shifts when images load*/
+    object-fit:cover;
+    display:block;
+   
+}
+.product-content{
+    padding:24px;
+}
+
+.product-price-container{
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    margin-bottom: 20px;
+}
+.current-price {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #3d8168;
+}
+
+.original-price {
+    color: #6c7289;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+button{
+    width:100%;
+    min-height:48px;
+    background-color:#3d8168;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:15px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+button:hover{
+    background-color: #1a4032;
+}
+/*text*/
+h1{
+    font-family: var(--font-Fraunces);
+}
+.perfume{
+    font-size:.75rem;
+    font-weight:500;
+    font-style:normal;
+    letter-spacing:5px;
+   color:hsl(228, 12%, 48%);
+   margin-bottom:12px;
+}
+.product-title{
+    font-family: var(--font-Fraunces);
+    font-size:2rem;
+    font-weight:700;
+    color:#1c232b;
+    line-height:1;
+    margin-bottom:16px;
+}
+.product-desc{
+    color:hsl(228, 12%, 48%);
+    font-size:14px;
+    font-weight:500;
+    line-height:1.6;
+    margin-bottom:24px;
+}
+/*for desktop*/
+     @media (min-width: 600px) {
+            .product-card {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                max-width: 800px;
+                height:100%/*ensures card has height*/
+            }
+
+            .product-image {
+                height: 100%;
+                aspect-ratio:unset;/*removes mobile aspect ratio*/
+                object-fit:cover;
+                min-height:100%;   
+            }
+
+            .product-content {
+                padding: 32px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .product-title {
+                margin-bottom: 24px;
+            }
+
+            .product-description {
+                margin-bottom: 29px;
+                flex-grow: 1;
+            }
+
+            .price-container {
+                margin-bottom: 30px;
+            }
+     }
